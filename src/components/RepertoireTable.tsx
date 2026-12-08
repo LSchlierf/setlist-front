@@ -27,6 +27,7 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
 import NewSongCard from "./NewSongCard";
+import { Checkbox } from "./ui/checkbox";
 
 export type RepertoireTableProps = {
   categories: category[];
@@ -507,6 +508,9 @@ export default function RepertoireTable({
         draggable={readonly}
         onDragStart={onDragStart?.(song.id)}
       >
+        <TableCell>
+          <Checkbox />
+        </TableCell>
         <TableCell>{StringInput({ editing, value: title, onChange: editTtile(id) })}</TableCell>
         <TableCell>{StringInput({ editing, value: artist, onChange: editArtist(id) })}</TableCell>
         <TableCell>
@@ -587,6 +591,7 @@ export default function RepertoireTable({
       <Table onDragOver={onDragOver} onDrop={onDrop} className="relative">
         <TableHeader>
           <TableRow>
+            <TableHead><Checkbox /></TableHead>
             <InherentPropertyHead title="Song Title" field="title" sort={sortByTitle} />
             <InherentPropertyHead title="Artist" field="artist" sort={sortByArtist} />
             <InherentPropertyHead title="Length" field="duration" sort={sortByLength} />

@@ -42,6 +42,7 @@ export default function EditSetlist() {
   const [setlist, setSetlist] = useCrossTabState<setlist | undefined>(`${id}-setlistObject`, undefined);
   const [categories, setCategories] = useCrossTabState<category[] | undefined>(`${id}-categories`, undefined);
   const [songs, setSongs] = useState<Map<string, song> | undefined>(undefined);
+  const [selectedSpots, setSelectedSpots] = useState<Set<string>>(new Set<string>());
   const [filter, setFilter] = useState<string>("");
   const [editingName, setEditingName] = useState<boolean>(false);
   const [editingTimes, setEditingTimes] = useState<boolean>(false);
@@ -304,6 +305,30 @@ export default function EditSetlist() {
         handleSpotCreate(spot);
       },
     });
+  };
+
+  const onSpotSelectChange = (songId: string) => (checked: boolean) => {
+    let newSelected = new Set(selectedSpots);
+    checked ? newSelected.add(songId) : newSelected.delete(songId);
+    setSelectedSpots(newSelected);
+  };
+
+  const onSetSelectedChange = (songIds: string[]) => () => {
+    let newSelected = new Set(selectedSpots);
+    let delta = new Set(songIds);
+    let add = delta.difference(newSelected).size !== 0;
+    setSelectedSpots(add ? newSelected.union(delta) : newSelected.difference(delta));
+  };
+
+  const setSelectedState = (songIds: string[]) => {
+    let songs = new Set(songIds);
+    if (songs.difference(selectedSpots).size === 0) {
+      return true;
+    }
+    if (selectedSpots.intersection(songs).size === 0) {
+      return false;
+    }
+    return "indeterminate";
   };
 
   const deleteSet = (setIndex: number) => {
@@ -654,6 +679,12 @@ export default function EditSetlist() {
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead>
+              <Checkbox
+                checked={setSelectedState(spots.map((s) => s.songId))}
+                onCheckedChange={onSetSelectedChange(spots.map((s) => s.songId))}
+              />
+            </TableHead>
             <TableHead>Song Title</TableHead>
             <TableHead>Artist</TableHead>
             <TableHead>Length</TableHead>
@@ -672,8 +703,14 @@ export default function EditSetlist() {
                 draggable
                 onDragStart={startDragging(set)(spot.songId)}
                 className={`${set} ${spot.dummy ? "brightness-50" : ""}`}
-                key={song?.id}
+                key={song.id}
               >
+                <TableCell>
+                  <Checkbox
+                    checked={selectedSpots.has(song?.id)}
+                    onCheckedChange={onSpotSelectChange(song.id)}
+                  />
+                </TableCell>
                 <TableCell>{song?.title}</TableCell>
                 <TableCell>{song?.artist}</TableCell>
                 <TableCell>
