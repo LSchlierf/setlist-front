@@ -760,7 +760,7 @@ export default function EditSetlist() {
     if (role === "repertoire") {
       window.close();
     } else {
-      Window.prototype.removeSpot = removeSpot;
+      (Window.prototype as any).removeSpot = removeSpot;
       const w = window.open(`${window.location.href}?role=repertoire`, "secondary");
       w?.addEventListener("beforeunload", () => {
         setRepertoirePoppedOut(false);

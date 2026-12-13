@@ -12,9 +12,7 @@ import { Input } from "./ui/input";
 import { useState } from "react";
 import {
   hexStringToRGB,
-  HSLToRGB,
   RGBToHexString,
-  RGBToHSL,
 } from "@/lib/utils";
 
 export type CategoryColorCardProps = {
@@ -69,7 +67,7 @@ export default function CategoryColorCard({
     makeColorsObject()
   );
 
-  const booleanColorInput = (category: category) => {
+  const booleanColorInput = (_: category) => {
     return (
       <>
         <div className="flex flex-row justify-between" key="yes">
@@ -103,18 +101,12 @@ export default function CategoryColorCard({
 
     const setAllColors = (minHex: string, maxHex: string) => {
       const minRGB = hexStringToRGB(minHex);
-      const minHSL = RGBToHSL(minRGB);
       const maxRGB = hexStringToRGB(maxHex);
-      const maxHSL = RGBToHSL(maxRGB);
 
       let newColors: { [key: string]: string } = {};
 
       category.valueRange.forEach((v) => {
         const factor = (v - min) / (max - min);
-
-        const h = minHSL.h + factor * (maxHSL.h - minHSL.h);
-        const s = minHSL.s + factor * (maxHSL.s - minHSL.s);
-        const l = minHSL.l + factor * (maxHSL.l - minHSL.l);
 
         const r = minRGB.r + factor * (maxRGB.r - minRGB.r);
         const g = minRGB.g + factor * (maxRGB.g - minRGB.g);

@@ -1,22 +1,9 @@
 import { categoryTypeLabels, type category } from "@/types";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "./ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { useState } from "react";
 import { Label } from "./ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 import { Input } from "./ui/input";
 import { v4 as uuid } from "uuid";
 import { Plus, Trash2 } from "lucide-react";
@@ -26,10 +13,7 @@ export type NewCategoryCardProps = {
   onClose: () => void;
 };
 
-export default function NewCategoryCard({
-  onFinish,
-  onClose,
-}: NewCategoryCardProps) {
+export default function NewCategoryCard({ onFinish, onClose }: NewCategoryCardProps) {
   const [name, setName] = useState("");
   const [type, setType] = useState("clear");
   const [numMin, setNumMin] = useState(0);
@@ -41,8 +25,7 @@ export default function NewCategoryCard({
     name.length > 0 &&
     (type === "booleanCategory" ||
       (type === "numberCategory" && numMin < numMax) ||
-      ((type === "stringCategory" || type === "multipleStringCategory") &&
-        stringValues.length > 1));
+      ((type === "stringCategory" || type === "multipleStringCategory") && stringValues.length > 1));
 
   const finish = () => {
     switch (type) {
@@ -62,9 +45,7 @@ export default function NewCategoryCard({
           show: true,
           title: name,
           type: type,
-          valueRange: [...new Array(numMax - numMin + 1)].map(
-            (_, i) => numMin + i
-          ),
+          valueRange: [...new Array(numMax - numMin + 1)].map((_, i) => numMin + i),
         });
         break;
 
@@ -116,11 +97,7 @@ export default function NewCategoryCard({
       <span>{v}</span>
       <Button
         className="hover:bg-red-600/80"
-        onClick={() =>
-          setStringValues((stringValues) =>
-            stringValues.filter((val) => val !== v)
-          )
-        }
+        onClick={() => setStringValues((stringValues) => stringValues.filter((val) => val !== v))}
       >
         <Trash2 />
       </Button>
@@ -148,9 +125,7 @@ export default function NewCategoryCard({
           />
           <Button
             onClick={() => {
-              setStringValues((stringValues) => [
-                ...new Set([...stringValues, currStringValue]),
-              ]);
+              setStringValues((stringValues) => [...new Set([...stringValues, currStringValue])]);
               setCurrStringValue("");
             }}
           >
@@ -199,7 +174,7 @@ export default function NewCategoryCard({
                   <SelectItem value="clear">(select)</SelectItem>
                   {Object.keys(categoryTypeLabels).map((k) => (
                     <SelectItem key={k} value={k}>
-                      {categoryTypeLabels[k]}
+                      {(categoryTypeLabels as { [index: string]: any })[k]}
                     </SelectItem>
                   ))}
                 </SelectGroup>
